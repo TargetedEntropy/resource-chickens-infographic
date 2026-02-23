@@ -1,0 +1,1217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ATM:VB Resource Chickens — Complete Breeding Guide</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800;900&display=swap');
+
+  :root {
+    --bg: #1a1a2e;
+    --card: #16213e;
+    --card-alt: #0f3460;
+    --accent: #e94560;
+    --gold: #ffd700;
+    --text: #eee;
+    --muted: #a0a0b8;
+    --tier0: #4ade80;
+    --tier1: #60a5fa;
+    --tier2: #a78bfa;
+    --tier3: #f472b6;
+    --tier4: #fb923c;
+    --tier5: #f43f5e;
+    --tier6: #e11d48;
+    --tier7: #be123c;
+    --tier8: #9f1239;
+    --nether: #ff6b35;
+    --dye: #c084fc;
+    --modded: #22d3ee;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding: 2rem;
+  }
+
+  .container { max-width: 1400px; margin: 0 auto; }
+
+  /* ── Header ────────────────────────────── */
+  header {
+    text-align: center;
+    padding: 3rem 1rem 2rem;
+    background: linear-gradient(135deg, #0f3460 0%, #1a1a2e 50%, #533483 100%);
+    border-radius: 20px;
+    margin-bottom: 2rem;
+    border: 2px solid #e9456044;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: repeating-linear-gradient(45deg, transparent, transparent 20px, rgba(255,255,255,.015) 20px, rgba(255,255,255,.015) 40px);
+  }
+  header h1 {
+    font-size: 3rem;
+    font-weight: 900;
+    background: linear-gradient(90deg, #ffd700, #ff6b35, #e94560, #c084fc);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    position: relative;
+  }
+  header h1 span { font-size: 1.2rem; display: block; margin-top: .3rem;
+    background: linear-gradient(90deg, #60a5fa, #22d3ee);
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    font-weight: 600;
+  }
+  header .subtitle {
+    color: var(--muted);
+    font-size: 1rem;
+    margin-top: .5rem;
+    position: relative;
+  }
+
+  /* ── Stats Bar ─────────────────────────── */
+  .stats-bar {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .stat {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.2rem;
+    text-align: center;
+    border: 1px solid #ffffff10;
+  }
+  .stat .num {
+    font-size: 2.2rem;
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--gold), #ff6b35);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .stat .label { font-size: .85rem; color: var(--muted); }
+
+  /* ── Section Headers ───────────────────── */
+  .section-title {
+    font-size: 1.6rem;
+    font-weight: 800;
+    margin: 2.5rem 0 1rem;
+    padding-bottom: .5rem;
+    border-bottom: 3px solid var(--accent);
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .section-title .icon { font-size: 1.8rem; }
+
+  /* ── Chicken Egg Chip ──────────────────── */
+  .egg {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 4px 12px 4px 6px;
+    border-radius: 20px;
+    font-size: .82rem;
+    font-weight: 700;
+    white-space: nowrap;
+    border: 1px solid #ffffff20;
+    vertical-align: middle;
+    margin: 2px;
+  }
+  .egg .swatch {
+    width: 18px; height: 24px;
+    border-radius: 50% 50% 50% 50% / 60% 60% 40% 40%;
+    border: 1px solid #ffffff30;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .egg .swatch::after {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 50%;
+    border-radius: inherit;
+  }
+
+  /* ── Tier Sections ─────────────────────── */
+  .tier-block {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border-left: 5px solid;
+  }
+  .tier-block h3 {
+    font-size: 1.15rem;
+    font-weight: 800;
+    margin-bottom: .8rem;
+    display: flex;
+    align-items: center;
+    gap: .5rem;
+  }
+  .tier-badge {
+    display: inline-block;
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-size: .75rem;
+    font-weight: 800;
+    color: #000;
+  }
+
+  .tier-block .chickens {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem;
+  }
+
+  /* ── Breeding Recipe Cards ─────────────── */
+  .breed-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(340px, 1fr));
+    gap: 1rem;
+  }
+  .breed-card {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1rem 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    border: 1px solid #ffffff08;
+    transition: border-color .2s;
+  }
+  .breed-card:hover { border-color: var(--accent); }
+  .breed-card .parents {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+    flex-shrink: 0;
+  }
+  .breed-card .plus {
+    font-weight: 900;
+    color: var(--gold);
+    font-size: 1.1rem;
+  }
+  .breed-card .arrow {
+    font-weight: 900;
+    color: var(--accent);
+    font-size: 1.2rem;
+    margin: 0 .3rem;
+  }
+  .breed-card .result .egg { font-size: .9rem; }
+  .breed-card .drop {
+    font-size: .7rem;
+    color: var(--muted);
+    margin-left: auto;
+    text-align: right;
+    max-width: 120px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  /* ── Chain diagrams ────────────────────── */
+  .chain {
+    background: var(--card);
+    border-radius: 16px;
+    padding: 1.5rem;
+    margin-bottom: 1.5rem;
+    border: 1px solid #ffffff10;
+  }
+  .chain h4 {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 1rem;
+    color: var(--modded);
+  }
+  .chain-flow {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: .5rem;
+    padding: .5rem 0;
+  }
+  .chain-step {
+    display: flex;
+    align-items: center;
+    gap: .4rem;
+  }
+  .chain-arrow {
+    color: var(--accent);
+    font-weight: 900;
+    font-size: 1.4rem;
+  }
+
+  /* ── Trait Legend ───────────────────────── */
+  .legend {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: .8rem;
+    margin-bottom: 2rem;
+  }
+  .legend-item {
+    background: var(--card);
+    padding: .8rem 1rem;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    gap: .8rem;
+    font-size: .88rem;
+    border: 1px solid #ffffff08;
+  }
+  .legend-item .trait-num {
+    background: var(--card-alt);
+    padding: 2px 10px;
+    border-radius: 8px;
+    font-weight: 800;
+    font-size: .85rem;
+    color: var(--gold);
+    min-width: 2.5rem;
+    text-align: center;
+  }
+
+  /* ── Config Tips ───────────────────────── */
+  .tips {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 1rem;
+    margin-bottom: 2rem;
+  }
+  .tip {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.2rem;
+    border: 1px solid #ffffff08;
+  }
+  .tip h4 {
+    font-weight: 800;
+    margin-bottom: .4rem;
+    color: var(--gold);
+  }
+  .tip p { font-size: .88rem; color: var(--muted); }
+  .tip .val { color: var(--text); font-weight: 700; }
+
+  /* ── Table ─────────────────────────────── */
+  .ref-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: .82rem;
+    margin-bottom: 2rem;
+  }
+  .ref-table th {
+    background: var(--card-alt);
+    padding: .6rem .8rem;
+    text-align: left;
+    position: sticky;
+    top: 0;
+    font-weight: 800;
+    border-bottom: 2px solid var(--accent);
+  }
+  .ref-table td {
+    padding: .5rem .8rem;
+    border-bottom: 1px solid #ffffff08;
+    vertical-align: middle;
+  }
+  .ref-table tr:hover td { background: #ffffff06; }
+  .ref-table .disabled { opacity: .4; }
+
+  /* ── Responsive ────────────────────────── */
+  @media (max-width: 700px) {
+    body { padding: .8rem; }
+    header h1 { font-size: 2rem; }
+    .breed-grid { grid-template-columns: 1fr; }
+  }
+
+  /* ── Footer ────────────────────────────── */
+  footer {
+    text-align: center;
+    padding: 2rem;
+    color: var(--muted);
+    font-size: .8rem;
+    border-top: 1px solid #ffffff10;
+    margin-top: 3rem;
+  }
+
+  /* ── TOC ────────────────────────────────── */
+  .toc {
+    background: var(--card);
+    border-radius: 14px;
+    padding: 1.2rem 1.5rem;
+    margin-bottom: 2rem;
+    border: 1px solid #ffffff10;
+    columns: 2;
+    column-gap: 2rem;
+  }
+  .toc a {
+    display: block;
+    color: #60a5fa;
+    text-decoration: none;
+    padding: .25rem 0;
+    font-size: .9rem;
+    font-weight: 600;
+    break-inside: avoid;
+  }
+  .toc a:hover { color: var(--gold); }
+
+  /* ── Spawning biomes mini-table ────────── */
+  .spawn-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px,1fr));
+    gap: .6rem;
+    margin-bottom: 2rem;
+  }
+  .spawn-entry {
+    background: var(--card);
+    border-radius: 10px;
+    padding: .7rem 1rem;
+    font-size: .85rem;
+    border: 1px solid #ffffff08;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .spawn-entry .biome-tag {
+    font-size: .72rem;
+    background: var(--card-alt);
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: var(--nether);
+    font-weight: 700;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+<!-- ═══════════════ HEADER ═══════════════ -->
+<header>
+  <h1>Resource Chickens<span>All The Mods: Volcano Block — Complete Breeding Guide</span></h1>
+  <p class="subtitle">87 Chicken Types &bull; 9 Breeding Tiers &bull; Vanilla + 7 Mod Integrations</p>
+</header>
+
+<!-- ═══════════════ TABLE OF CONTENTS ═══════════════ -->
+<div class="toc">
+  <a href="#stats">Quick Stats</a>
+  <a href="#overview">How It Works</a>
+  <a href="#tiers">Tiered Breeding Tree</a>
+  <a href="#vanilla-chain">Vanilla Progression Chains</a>
+  <a href="#modded-chain">Modded Progression Chains</a>
+  <a href="#dye-tree">Dye Chicken Family</a>
+  <a href="#nether">Nether &amp; Special Chickens</a>
+  <a href="#traits">Traits &amp; Special Abilities</a>
+  <a href="#spawns">Natural Spawning</a>
+  <a href="#config">Config &amp; Automation Tips</a>
+  <a href="#full-ref">Full Reference Table</a>
+</div>
+
+<!-- ═══════════════ STATS BAR ═══════════════ -->
+<div class="stats-bar" id="stats">
+  <div class="stat"><div class="num">81</div><div class="label">Enabled Chickens</div></div>
+  <div class="stat"><div class="num">58</div><div class="label">Vanilla Types</div></div>
+  <div class="stat"><div class="num">29</div><div class="label">Modded Types</div></div>
+  <div class="stat"><div class="num">14</div><div class="label">Natural Spawners</div></div>
+  <div class="stat"><div class="num">22</div><div class="label">Base (No Parents)</div></div>
+  <div class="stat"><div class="num">6</div><div class="label">Disabled</div></div>
+  <div class="stat"><div class="num">9</div><div class="label">Breeding Tiers</div></div>
+  <div class="stat"><div class="num">7</div><div class="label">Mod Integrations</div></div>
+</div>
+
+<!-- ═══════════════ OVERVIEW ═══════════════ -->
+<div class="section-title" id="overview"><span class="icon">&#x1F4D6;</span> How Resource Chickens Work</div>
+<div class="tips">
+  <div class="tip">
+    <h4>Breeding</h4>
+    <p>Combine two specific parent chickens to produce offspring. Cross-breeding is <span class="val">enabled</span>. Breeding with vanilla chickens has an <span class="val">80%</span> chance to produce resource chickens.</p>
+  </div>
+  <div class="tip">
+    <h4>Resource Drops</h4>
+    <p>Chickens periodically lay eggs containing their resource. Egg lay time is <span class="val">1500ms</span> for most chickens. They also have an <span class="val">80%</span> chance to drop their resource on death.</p>
+  </div>
+  <div class="tip">
+    <h4>Getting Started</h4>
+    <p>Find natural-spawning chickens in the world, then breed up through tiers. Base dye chickens are obtained by converting vanilla chickens with the matching dye item.</p>
+  </div>
+  <div class="tip">
+    <h4>Shearing</h4>
+    <p>All chickens can be <span class="val">sheared for feathers</span>. Fakeplayer breeding &amp; loot drops are both enabled for full automation.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ TIERED BREEDING TREE ═══════════════ -->
+<div class="section-title" id="tiers"><span class="icon">&#x1F333;</span> Tiered Breeding Tree</div>
+
+<!-- TIER 0 -->
+<div class="tier-block" style="border-color: var(--tier0);">
+  <h3><span class="tier-badge" style="background:var(--tier0)">TIER 0</span> Foundation — No Parents Required</h3>
+  <p style="color:var(--muted); font-size:.85rem; margin-bottom:.8rem;">Obtained by finding in the wild or converting vanilla chickens. These are your starting points.</p>
+  <div style="margin-bottom:.6rem;"><strong style="color:var(--tier0);">Natural Spawners:</strong></div>
+  <div class="chickens">
+    <span class="egg" style="background:#3a3a1e"><span class="swatch" style="background:linear-gradient(to bottom, #6b6137 50%, #a39159 50%)"></span>Flint</span>
+    <span class="egg" style="background:#3a361e"><span class="swatch" style="background:linear-gradient(to bottom, #ecd2b1 50%, #a7854c 50%)"></span>Sand</span>
+    <span class="egg" style="background:#2e301e"><span class="swatch" style="background:linear-gradient(to bottom, #989e5d 50%, #527c48 50%)"></span>Log</span>
+    <span class="egg" style="background:#253020"><span class="swatch" style="background:linear-gradient(to bottom, #d1d07a 50%, #649432 50%)"></span>Cacti</span>
+    <span class="egg" style="background:#2a2e20"><span class="swatch" style="background:linear-gradient(to bottom, #835e52 50%, #5e8230 50%)"></span>Duck</span>
+    <span class="egg" style="background:#202e30"><span class="swatch" style="background:linear-gradient(to bottom, #99d7ff 50%, #5e8230 50%)"></span>Mallard Duck</span>
+    <span class="egg" style="background:#3a2020"><span class="swatch" style="background:linear-gradient(to bottom, #ca3f5b 50%, #30224a 50%)"></span>Lava</span>
+    <span class="egg" style="background:#102028"><span class="swatch" style="background:linear-gradient(to bottom, #33c6ff 50%, #00890c 50%)"></span>Water</span>
+    <span class="egg" style="background:#2e2e28"><span class="swatch" style="background:linear-gradient(to bottom, #f2f2f2 50%, #9d9b87 50%)"></span>Bone</span>
+  </div>
+  <div style="margin:.6rem 0;"><strong style="color:var(--tier0);">Non-Spawning Base:</strong></div>
+  <div class="chickens">
+    <span class="egg" style="background:#282020"><span class="swatch" style="background:linear-gradient(to bottom, #4d3020 50%, #1a0d00 50%)"></span>Quartz</span>
+  </div>
+  <div style="margin:.6rem 0;"><strong style="color:var(--dye);">Base Dye Chickens (convert with dye item):</strong></div>
+  <div class="chickens">
+    <span class="egg" style="background:#383838"><span class="swatch" style="background:linear-gradient(to bottom, #f9fffe 50%, #f2f2f2 50%)"></span>White</span>
+    <span class="egg" style="background:#383020"><span class="swatch" style="background:linear-gradient(to bottom, #fed83d 50%, #f2f2f2 50%)"></span>Yellow</span>
+    <span class="egg" style="background:#203820"><span class="swatch" style="background:linear-gradient(to bottom, #5e7c16 50%, #f2f2f2 50%)"></span>Green</span>
+    <span class="egg" style="background:#382020"><span class="swatch" style="background:linear-gradient(to bottom, #b02e26 50%, #f2f2f2 50%)"></span>Red</span>
+    <span class="egg" style="background:#202038"><span class="swatch" style="background:linear-gradient(to bottom, #3c44aa 50%, #f2f2f2 50%)"></span>Blue</span>
+    <span class="egg" style="background:#302820"><span class="swatch" style="background:linear-gradient(to bottom, #835432 50%, #f2f2f2 50%)"></span>Brown</span>
+    <span class="egg" style="background:#202020"><span class="swatch" style="background:linear-gradient(to bottom, #1d1d21 50%, #f2f2f2 50%)"></span>Black</span>
+  </div>
+  <div style="margin:.6rem 0;"><strong style="color:var(--modded);">Modded Base (no parents):</strong></div>
+  <div class="chickens">
+    <span class="egg" style="background:#1e2830"><span class="swatch" style="background:linear-gradient(to bottom, #f99ad8 50%, #f44694 50%)"></span>Elementium</span>
+    <span class="egg" style="background:#1e2e1e"><span class="swatch" style="background:linear-gradient(to bottom, #8fbe00 50%, #7c8206 50%)"></span>Inferium</span>
+    <span class="egg" style="background:#282828"><span class="swatch" style="background:linear-gradient(to bottom, #a19c9c 50%, #8f8f8f 50%)"></span>Lead</span>
+    <span class="egg" style="background:#1a2838"><span class="swatch" style="background:linear-gradient(to bottom, #46adff 50%, #006bc5 50%)"></span>Manasteel</span>
+    <span class="egg" style="background:#38381e"><span class="swatch" style="background:linear-gradient(to bottom, #ffe559 50%, #ffff00 50%)"></span>Starry</span>
+  </div>
+</div>
+
+<!-- TIER 1 -->
+<div class="tier-block" style="border-color: var(--tier1);">
+  <h3><span class="tier-badge" style="background:var(--tier1)">TIER 1</span> Basic Combos — Both Parents are Tier 0</h3>
+  <div class="breed-grid">
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#6b6137"></span>Flint</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#989e5d"></span>Log</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1a1a1a"><span class="swatch" style="background:linear-gradient(to bottom, #262626 50%, #000 50%)"></span><strong>Coal</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a1a1a"><span class="swatch" style="background:#b02e26"></span>Red Dye</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ecd2b1"></span>Sand</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a1a1a"><span class="swatch" style="background:linear-gradient(to bottom, #e60000 50%, #800000 50%)"></span><strong>Redstone</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#6b6137"></span>Flint</span><span class="plus">+</span><span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#f9fffe"></span>White Dye</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:linear-gradient(to bottom, #ffffc4 50%, #ffee6c 50%)"></span><strong>Iron</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ecd2b1"></span>Sand</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#6b6137"></span>Flint</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#202a20"><span class="swatch" style="background:linear-gradient(to bottom, #99a961 50%, #404040 50%)"></span><strong>Creeper</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ecd2b1"></span>Sand</span><span class="plus">+</span><span class="egg" style="background:#2a2010"><span class="swatch" style="background:#835432"></span>Brown Dye</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#202a20"><span class="swatch" style="background:linear-gradient(to bottom, #5e7216 50%, #835e52 50%)"></span><strong>Dirt</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#1a1a1a"><span class="swatch" style="background:#1d1d21"></span>Black Dye</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#989e5d"></span>Log</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1a1a1a"><span class="swatch" style="background:linear-gradient(to bottom, #333200 50%, #800000 50%)"></span><strong>String</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#1a1a1a"><span class="swatch" style="background:#1d1d21"></span>Black Dye</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ecd2b1"></span>Sand</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1e1e18"><span class="swatch" style="background:linear-gradient(to bottom, #454525 50%, #d55b08 50%)"></span><strong>Soul Sand</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a1a1a"><span class="swatch" style="background:#3a22aa"></span>Blue Dye</span><span class="plus">+</span><span class="egg" style="background:#102028"><span class="swatch" style="background:#33c6ff"></span>Water</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1a2028"><span class="swatch" style="background:linear-gradient(to bottom, #4384ee 50%, #9fc49c 50%)"></span><strong>Prismarine Shard</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#282020"><span class="swatch" style="background:#4d3020"></span>Quartz</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#fed83d"></span>Yellow Dye</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#302a18"><span class="swatch" style="background:linear-gradient(to bottom, #fbe054 50%, #cc7714 50%)"></span><strong>Glowstone</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#3a2020"><span class="swatch" style="background:#ca3f5b"></span>Lava</span><span class="plus">+</span><span class="egg" style="background:#102028"><span class="swatch" style="background:#33c6ff"></span>Water</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#18181e"><span class="swatch" style="background:linear-gradient(to bottom, #080a0e 50%, #464060 50%)"></span><strong>Obsidian</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#1e2830"><span class="swatch" style="background:#f99ad8"></span>Elementium</span><span class="plus">+</span><span class="egg" style="background:#1a2838"><span class="swatch" style="background:#46adff"></span>Manasteel</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1e2e1e"><span class="swatch" style="background:linear-gradient(to bottom, #90e8dc 50%, #4da44a 50%)"></span><strong>Terrasteel</strong></span>
+    </div>
+  </div>
+  <div style="margin-top:1rem;">
+    <strong style="color:var(--dye); font-size:.9rem;">Dye combos (Tier 1):</strong>
+    <span style="color:var(--muted); font-size:.82rem;"> Orange (Red+Yellow) &bull; Pink (White+Red) &bull; Purple (Blue+Red) &bull; Gray (White+Black) &bull; Lime (White+Green) &bull; Light Blue (White+Blue) &bull; Cyan (Blue+Green)</span>
+  </div>
+  <div style="margin-top:.4rem;">
+    <strong style="color:var(--modded); font-size:.9rem;">Modded:</strong>
+    <span style="color:var(--muted); font-size:.82rem;"> Dust (Sand+Flint)</span>
+  </div>
+</div>
+
+<!-- TIER 2 -->
+<div class="tier-block" style="border-color: var(--tier2);">
+  <h3><span class="tier-badge" style="background:var(--tier2)">TIER 2</span> Intermediate — Uses Tier 1 parents</h3>
+  <div class="breed-grid">
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ffee6c"></span>Iron</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#fed83d"></span>Yellow Dye</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2a10"><span class="swatch" style="background:linear-gradient(to bottom, #cccc00 50%, #ffffc0 50%)"></span><strong>Gold</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#282020"><span class="swatch" style="background:#4d3020"></span>Quartz</span><span class="plus">+</span><span class="egg" style="background:#2a1a1a"><span class="swatch" style="background:#e60000"></span>Redstone</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:linear-gradient(to bottom, #fff 50%, #eeddff 50%)"></span><strong>Glass</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#102028"><span class="swatch" style="background:#33c6ff"></span>Water</span><span class="plus">+</span><span class="egg" style="background:#1a1a1a"><span class="swatch" style="background:#262626"></span>Coal</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#10102a"><span class="swatch" style="background:linear-gradient(to bottom, #1852bf 50%, #1852bf 50%)"></span><strong>Lapis</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2010"><span class="swatch" style="background:#f99430"></span>Orange Dye</span><span class="plus">+</span><span class="egg" style="background:#102028"><span class="swatch" style="background:#33c6ff"></span>Water</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2820"><span class="swatch" style="background:linear-gradient(to bottom, #eba911 50%, #f2f2f2 50%)"></span><strong>Snowball</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ecd2b1"></span>Sand</span><span class="plus">+</span><span class="egg" style="background:#2a2010"><span class="swatch" style="background:#f99430"></span>Orange Dye</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1e2a28"><span class="swatch" style="background:linear-gradient(to bottom, #396a62 50%, #d48e4e 50%)"></span><strong>Copper</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2010"><span class="swatch" style="background:#835432"></span>Brown Dye</span><span class="plus">+</span><span class="egg" style="background:#1a1a1a"><span class="swatch" style="background:#333200"></span>String</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#282018"><span class="swatch" style="background:linear-gradient(to bottom, #a79ebc 50%, #919191 50%)"></span><strong>Leather</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2010"><span class="swatch" style="background:#835432"></span>Brown Dye</span><span class="plus">+</span><span class="egg" style="background:#302a18"><span class="swatch" style="background:#fbe054"></span>Glowstone</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a1a1a"><span class="swatch" style="background:linear-gradient(to bottom, #800000 50%, #333200 50%)"></span><strong>Netherwart</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ffee6c"></span>Iron</span><span class="plus">+</span><span class="egg" style="background:#1e1e18"><span class="swatch" style="background:#454525"></span>Soul Sand</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#282830"><span class="swatch" style="background:linear-gradient(to bottom, #da01f1 50%, #8f8f8f 50%)"></span><strong>AE Certus Quartz</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ffee6c"></span>Iron</span><span class="plus">+</span><span class="egg" style="background:#282830"><span class="swatch" style="background:#e8dd99"></span>Dust</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#282828"><span class="swatch" style="background:linear-gradient(to bottom, #e8e402 50%, #8f8f8f 50%)"></span><strong>Nickel</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#282830"><span class="swatch" style="background:#e8dd99"></span>Dust</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#989e5d"></span>Log</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#181818"><span class="swatch" style="background:linear-gradient(to bottom, #000 50%, #533700 50%)"></span><strong>Rubber</strong></span>
+    </div>
+  </div>
+  <div style="margin-top:.8rem;">
+    <strong style="color:var(--dye); font-size:.9rem;">Dye combos (Tier 2):</strong>
+    <span style="color:var(--muted); font-size:.82rem;"> Light Gray (Gray+White) &bull; Magenta (Purple+Pink)</span>
+  </div>
+</div>
+
+<!-- TIER 3 -->
+<div class="tier-block" style="border-color: var(--tier3);">
+  <h3><span class="tier-badge" style="background:var(--tier3)">TIER 3</span> Advanced Resources</h3>
+  <div class="breed-grid">
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a10"><span class="swatch" style="background:#cccc00"></span>Gold</span><span class="plus">+</span><span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#fff"></span>Glass</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#102838"><span class="swatch" style="background:linear-gradient(to bottom, #99ddff 50%, #eebbff 50%)"></span><strong>Diamond</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a10"><span class="swatch" style="background:#cccc00"></span>Gold</span><span class="plus">+</span><span class="egg" style="background:#3a2020"><span class="swatch" style="background:#ca3f5b"></span>Lava</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2810"><span class="swatch" style="background:linear-gradient(to bottom, #fff836 50%, #ff6600 50%)"></span><strong>Blaze</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#202a20"><span class="swatch" style="background:#5e7216"></span>Green Dye</span><span class="plus">+</span><span class="egg" style="background:#202a20"><span class="swatch" style="background:#ccc"></span>Clay</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#102818"><span class="swatch" style="background:linear-gradient(to bottom, #009903 50%, #99ff9b 50%)"></span><strong>Slime</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a10"><span class="swatch" style="background:#cccc00"></span>Gold</span><span class="plus">+</span><span class="egg" style="background:#1e2a1e"><span class="swatch" style="background:#80e619"></span>Lime Dye</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1e2a1e"><span class="swatch" style="background:linear-gradient(to bottom, #798f57 50%, #8f8f8f 50%)"></span><strong>Uranium</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#1e2a28"><span class="swatch" style="background:#396a62"></span>Copper</span><span class="plus">+</span><span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#f9fffe"></span>White Dye</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#282830"><span class="swatch" style="background:linear-gradient(to bottom, #eac1dd 50%, #8f8f8f 50%)"></span><strong>Aluminum</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#1e2a28"><span class="swatch" style="background:#396a62"></span>Copper</span><span class="plus">+</span><span class="egg" style="background:#282830"><span class="swatch" style="background:#e8dd99"></span>Dust</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1e2828"><span class="swatch" style="background:linear-gradient(to bottom, #89b4b4 50%, #8f8f8f 50%)"></span><strong>Tin</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#282830"><span class="swatch" style="background:#e8dd99"></span>Dust</span><span class="plus">+</span><span class="egg" style="background:#282830"><span class="swatch" style="background:#da01f1"></span>AE Certus</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#202020"><span class="swatch" style="background:linear-gradient(to bottom, #808080 50%, #808080 50%)"></span><strong>Silicon</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#2e2e28"></span>Snowball</span><span class="plus">+</span><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ecd2b1"></span>Sand</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#282828"><span class="swatch" style="background:linear-gradient(to bottom, #ccc 50%, #bfbfbf 50%)"></span><strong>Clay</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- TIER 4 -->
+<div class="tier-block" style="border-color: var(--tier4);">
+  <h3><span class="tier-badge" style="background:var(--tier4)">TIER 4</span> Rare Resources</h3>
+  <div class="breed-grid">
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#202a20"><span class="swatch" style="background:#5e7216"></span>Green Dye</span><span class="plus">+</span><span class="egg" style="background:#102838"><span class="swatch" style="background:#99ddff"></span>Diamond</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#10281a"><span class="swatch" style="background:linear-gradient(to bottom, #00cc00 50%, #003300 50%)"></span><strong>Emerald</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#f9fffe"></span>White Dye</span><span class="plus">+</span><span class="egg" style="background:#2a2810"><span class="swatch" style="background:#fff836"></span>Blaze</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2a28"><span class="swatch" style="background:linear-gradient(to bottom, #fffc9c 50%, #fff 50%)"></span><strong>Ghast</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#102838"><span class="swatch" style="background:#99ddff"></span>Diamond</span><span class="plus">+</span><span class="egg" style="background:#2a1a1a"><span class="swatch" style="background:#800000"></span>Netherwart</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#101818"><span class="swatch" style="background:linear-gradient(to bottom, #001a00 50%, #001a03 50%)"></span><strong>Enderman</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#282830"><span class="swatch" style="background:#da01f1"></span>AE Certus</span><span class="plus">+</span><span class="egg" style="background:#2a2810"><span class="swatch" style="background:#fff836"></span>Blaze</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#282830"><span class="swatch" style="background:linear-gradient(to bottom, #da01f1 50%, #8f8f8f 50%)"></span><strong>AE Charged Certus</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#1e2828"><span class="swatch" style="background:#89b4b4"></span>Tin</span><span class="plus">+</span><span class="egg" style="background:#282828"><span class="swatch" style="background:#e8e402"></span>Nickel</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:linear-gradient(to bottom, #ea0978 50%, #8f8f8f 50%)"></span><strong>Silver</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ffee6c"></span>Iron</span><span class="plus">+</span><span class="egg" style="background:#282830"><span class="swatch" style="background:#eac1dd"></span>Aluminum</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1e2828"><span class="swatch" style="background:linear-gradient(to bottom, #8cb0cb 50%, #cecec3 50%)"></span><strong>Osmium</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#282830"><span class="swatch" style="background:#eac1dd"></span>Aluminum</span><span class="plus">+</span><span class="egg" style="background:#1a1a1a"><span class="swatch" style="background:#262626"></span>Coal</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#282828"><span class="swatch" style="background:linear-gradient(to bottom, #c9ca10 50%, #8f8f8f 50%)"></span><strong>Zinc</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- TIER 5 -->
+<div class="tier-block" style="border-color: var(--tier5);">
+  <h3><span class="tier-badge" style="background:var(--tier5); color:#fff;">TIER 5</span> Endgame Vanilla &amp; Alloy Chickens</h3>
+  <div class="breed-grid">
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#102838"><span class="swatch" style="background:#99ddff"></span>Diamond</span><span class="plus">+</span><span class="egg" style="background:#10281a"><span class="swatch" style="background:#00cc00"></span>Emerald</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#1e1e1e"><span class="swatch" style="background:linear-gradient(to bottom, #957e5e 50%, #413d05 50%)"></span><strong>Netherite (Ancient)</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#10281a"><span class="swatch" style="background:#00cc00"></span>Emerald</span><span class="plus">+</span><span class="egg" style="background:#102028"><span class="swatch" style="background:#33c6ff"></span>Water</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#102838"><span class="swatch" style="background:linear-gradient(to bottom, #4e7b61 50%, #dfe8dc 50%)"></span><strong>Prismarine Crystal</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#102818"><span class="swatch" style="background:#009903"></span>Slime</span><span class="plus">+</span><span class="egg" style="background:#2a2810"><span class="swatch" style="background:#fff836"></span>Blaze</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a1810"><span class="swatch" style="background:linear-gradient(to bottom, #ca3f5b 50%, #519f3e 50%)"></span><strong>Magma</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#102818"><span class="swatch" style="background:#009903"></span>Slime</span><span class="plus">+</span><span class="egg" style="background:#2a2010"><span class="swatch" style="background:#f99430"></span>Orange Dye</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2810"><span class="swatch" style="background:linear-gradient(to bottom, #eb9f11 50%, #fff836 50%)"></span><strong>Honey</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#fed83d"></span>Yellow Dye</span><span class="plus">+</span><span class="egg" style="background:#102818"><span class="swatch" style="background:#009903"></span>Slime</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#202a20"><span class="swatch" style="background:linear-gradient(to bottom, #b7dd0a 50%, #b7dd0a 50%)"></span><strong>XP</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#1e2828"><span class="swatch" style="background:#89b4b4"></span>Tin</span><span class="plus">+</span><span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#ea0978"></span>Silver</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a1810"><span class="swatch" style="background:linear-gradient(to bottom, #ffcb23 50%, #f06000 50%)"></span><strong>Signalum</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#ea0978"></span>Silver</span><span class="plus">+</span><span class="egg" style="background:#1e2a1e"><span class="swatch" style="background:#798f57"></span>Uranium</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#102010"><span class="swatch" style="background:linear-gradient(to bottom, #44e000 50%, #25b800 50%)"></span><strong>Uraninite</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- TIER 6 -->
+<div class="tier-block" style="border-color: var(--tier6);">
+  <h3><span class="tier-badge" style="background:var(--tier6); color:#fff;">TIER 6</span> Advanced Alloys</h3>
+  <div class="breed-grid">
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a1810"><span class="swatch" style="background:#ffcb23"></span>Signalum</span><span class="plus">+</span><span class="egg" style="background:#282828"><span class="swatch" style="background:#a19c9c"></span>Lead</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#101818"><span class="swatch" style="background:linear-gradient(to bottom, #116b6b 50%, #0a4949 50%)"></span><strong>Enderium</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- TIER 7 -->
+<div class="tier-block" style="border-color: var(--tier7);">
+  <h3><span class="tier-badge" style="background:var(--tier7); color:#fff;">TIER 7</span> All The Modium</h3>
+  <div class="breed-grid">
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#101818"><span class="swatch" style="background:#116b6b"></span>Enderium</span><span class="plus">+</span><span class="egg" style="background:#282830"><span class="swatch" style="background:#da01f1"></span>AE Charged Certus</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#2a2810"><span class="swatch" style="background:linear-gradient(to bottom, #da0b6b 50%, #ffff60 50%)"></span><strong>Allthemodium</strong></span>
+    </div>
+  </div>
+</div>
+
+<!-- TIER 8 -->
+<div class="tier-block" style="border-color: var(--tier8);">
+  <h3><span class="tier-badge" style="background:var(--tier8); color:#fff;">TIER 8</span> Ultimate — End of the Line</h3>
+  <div class="breed-grid">
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2810"><span class="swatch" style="background:#da0b6b"></span>Modium</span><span class="plus">+</span><span class="egg" style="background:#1a2838"><span class="swatch" style="background:#46adff"></span>Manasteel</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#10201e"><span class="swatch" style="background:linear-gradient(to bottom, #3906e6 50%, #952aee 50%)"></span><strong>Unobtainium</strong></span>
+    </div>
+    <div class="breed-card">
+      <div class="parents"><span class="egg" style="background:#2a2810"><span class="swatch" style="background:#da0b6b"></span>Modium</span><span class="plus">+</span><span class="egg" style="background:#1a2838"><span class="swatch" style="background:#46adff"></span>Manasteel</span></div>
+      <span class="arrow">&rarr;</span>
+      <span class="egg" style="background:#101e18"><span class="swatch" style="background:linear-gradient(to bottom, #004300 50%, #00d800 50%)"></span><strong>Vibranium</strong></span>
+    </div>
+  </div>
+  <p style="color:var(--muted); font-size:.82rem; margin-top:.6rem;">Note: Both Unobtainium and Vibranium share the same parents (Modium + Manasteel). The offspring type is random between the two.</p>
+</div>
+
+<!-- ═══════════════ PROGRESSION CHAINS ═══════════════ -->
+<div class="section-title" id="vanilla-chain"><span class="icon">&#x26D3;</span> Key Vanilla Progression Chains</div>
+
+<div class="chain">
+  <h4 style="color: var(--gold);">Diamond &amp; Netherite Path (Main Quest)</h4>
+  <div class="chain-flow">
+    <span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#6b6137"></span>Flint</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#f9fffe"></span>White Dye</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ffee6c"></span>Iron</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#fed83d"></span>Yellow Dye</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#2a2a10"><span class="swatch" style="background:#cccc00"></span>Gold</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#fff"></span>Glass</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#102838"><span class="swatch" style="background:#99ddff"></span><strong>Diamond</strong></span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#10281a"><span class="swatch" style="background:#00cc00"></span>Emerald</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#1e1e1e"><span class="swatch" style="background:#957e5e"></span><strong>Netherite</strong></span>
+  </div>
+  <p style="color:var(--muted); font-size:.82rem; margin-top:.5rem;">Glass requires: Quartz + Redstone(Red Dye+Sand). Emerald requires: Green Dye + Diamond.</p>
+</div>
+
+<div class="chain">
+  <h4 style="color: var(--nether);">Nether Chain</h4>
+  <div class="chain-flow">
+    <span class="egg" style="background:#2a2a10"><span class="swatch" style="background:#cccc00"></span>Gold</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#3a2020"><span class="swatch" style="background:#ca3f5b"></span>Lava</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#2a2810"><span class="swatch" style="background:#fff836"></span><strong>Blaze</strong></span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#f9fffe"></span>White Dye</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#2a2a28"><span class="swatch" style="background:#fffc9c"></span><strong>Ghast</strong></span>
+  </div>
+  <div class="chain-flow" style="margin-top:.3rem;">
+    <span class="egg" style="background:#2a2810"><span class="swatch" style="background:#fff836"></span>Blaze</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#102818"><span class="swatch" style="background:#009903"></span>Slime</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#2a1810"><span class="swatch" style="background:#ca3f5b"></span><strong>Magma</strong></span>
+  </div>
+</div>
+
+<div class="chain">
+  <h4 style="color: #4ade80;">Slime &amp; Utility Chain</h4>
+  <div class="chain-flow">
+    <span class="egg" style="background:#2a2820"><span class="swatch" style="background:#eba911"></span>Snowball</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ecd2b1"></span>Sand</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#282828"><span class="swatch" style="background:#ccc"></span>Clay</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#202a20"><span class="swatch" style="background:#5e7216"></span>Green Dye</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#102818"><span class="swatch" style="background:#009903"></span><strong>Slime</strong></span>
+  </div>
+  <div class="chain-flow" style="margin-top:.3rem;">
+    <span style="color:var(--muted); font-size:.82rem;">Slime unlocks: Magma, Honey, XP</span>
+  </div>
+</div>
+
+<!-- ═══════════════ MODDED CHAINS ═══════════════ -->
+<div class="section-title" id="modded-chain"><span class="icon">&#x2699;</span> Modded Progression Chains</div>
+
+<div class="chain">
+  <h4>Thermal Series &rarr; Enderium &rarr; Allthemodium</h4>
+  <div class="chain-flow">
+    <span class="egg" style="background:#1e2a28"><span class="swatch" style="background:#396a62"></span>Copper</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#282830"><span class="swatch" style="background:#e8dd99"></span>Dust</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#1e2828"><span class="swatch" style="background:#89b4b4"></span>Tin</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#282828"><span class="swatch" style="background:#e8e402"></span>Nickel</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#ea0978"></span>Silver</span>
+  </div>
+  <div class="chain-flow">
+    <span class="egg" style="background:#1e2828"><span class="swatch" style="background:#89b4b4"></span>Tin</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#ea0978"></span>Silver</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#2a1810"><span class="swatch" style="background:#ffcb23"></span>Signalum</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#282828"><span class="swatch" style="background:#a19c9c"></span>Lead</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#101818"><span class="swatch" style="background:#116b6b"></span><strong>Enderium</strong></span>
+  </div>
+  <div class="chain-flow">
+    <span class="egg" style="background:#101818"><span class="swatch" style="background:#116b6b"></span>Enderium</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#282830"><span class="swatch" style="background:#da01f1"></span>AE Charged Certus</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#2a2810"><span class="swatch" style="background:#da0b6b"></span><strong>Allthemodium</strong></span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#1a2838"><span class="swatch" style="background:#46adff"></span>Manasteel</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#10201e"><span class="swatch" style="background:#3906e6"></span><strong>Unobtainium</strong></span>
+    <span style="color:var(--muted)"> / </span>
+    <span class="egg" style="background:#101e18"><span class="swatch" style="background:#00d800"></span><strong>Vibranium</strong></span>
+  </div>
+</div>
+
+<div class="chain">
+  <h4>Applied Energistics 2 Line</h4>
+  <div class="chain-flow">
+    <span class="egg" style="background:#2a2a1a"><span class="swatch" style="background:#ffee6c"></span>Iron</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#1e1e18"><span class="swatch" style="background:#454525"></span>Soul Sand</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#282830"><span class="swatch" style="background:#da01f1"></span>AE Certus</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#2a2810"><span class="swatch" style="background:#fff836"></span>Blaze</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#282830"><span class="swatch" style="background:#da01f1"></span><strong>AE Charged Certus</strong></span>
+  </div>
+  <div class="chain-flow" style="margin-top:.3rem;">
+    <span class="egg" style="background:#282830"><span class="swatch" style="background:#e8dd99"></span>Dust</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#282830"><span class="swatch" style="background:#da01f1"></span>AE Certus</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#202020"><span class="swatch" style="background:#808080"></span><strong>Silicon</strong></span>
+  </div>
+</div>
+
+<div class="chain">
+  <h4>Botania Line</h4>
+  <div class="chain-flow">
+    <span class="egg" style="background:#1e2830"><span class="swatch" style="background:#f99ad8"></span>Elementium</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#1a2838"><span class="swatch" style="background:#46adff"></span>Manasteel</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#1e2e1e"><span class="swatch" style="background:#90e8dc"></span><strong>Terrasteel</strong></span>
+  </div>
+  <p style="color:var(--muted); font-size:.82rem; margin-top:.5rem;">Elementium and Manasteel are both base-tier (no parents required).</p>
+</div>
+
+<div class="chain">
+  <h4>Nuclear / Powah Line</h4>
+  <div class="chain-flow">
+    <span class="egg" style="background:#2a2a10"><span class="swatch" style="background:#cccc00"></span>Gold</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#1e2a1e"><span class="swatch" style="background:#80e619"></span>Lime Dye</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#1e2a1e"><span class="swatch" style="background:#798f57"></span>Uranium</span>
+    <span class="chain-arrow">+</span>
+    <span class="egg" style="background:#2a2a2a"><span class="swatch" style="background:#ea0978"></span>Silver</span>
+    <span class="chain-arrow">&rarr;</span>
+    <span class="egg" style="background:#102010"><span class="swatch" style="background:#44e000"></span><strong>Uraninite</strong></span>
+  </div>
+</div>
+
+<!-- ═══════════════ DYE TREE ═══════════════ -->
+<div class="section-title" id="dye-tree"><span class="icon">&#x1F3A8;</span> Dye Chicken Family Tree</div>
+<div class="chain">
+  <h4 style="color: var(--dye);">16 Dyes — 7 Base + 9 Bred</h4>
+  <div style="display:grid; grid-template-columns: repeat(auto-fill, minmax(300px,1fr)); gap:.5rem;">
+    <div style="font-size:.85rem;"><strong style="color:var(--tier0)">Base (7):</strong> White, Yellow, Green, Red, Blue, Brown, Black</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier1)">Bred:</strong> Orange = Red + Yellow</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier1)">Bred:</strong> Pink = White + Red</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier1)">Bred:</strong> Purple = Blue + Red</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier1)">Bred:</strong> Gray = White + Black</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier1)">Bred:</strong> Lime = White + Green</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier1)">Bred:</strong> Light Blue = White + Blue</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier1)">Bred:</strong> Cyan = Blue + Green</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier2)">Bred:</strong> Light Gray = Gray + White</div>
+    <div style="font-size:.85rem;"><strong style="color:var(--tier2)">Bred:</strong> Magenta = Purple + Pink</div>
+  </div>
+</div>
+
+<!-- ═══════════════ NETHER & SPECIAL ═══════════════ -->
+<div class="section-title" id="nether"><span class="icon">&#x1F525;</span> Nether &amp; Special Chickens</div>
+<div class="tips">
+  <div class="tip">
+    <h4>Nether Spawners</h4>
+    <p>These chickens spawn naturally in the Nether dimension: <span class="val">Blaze</span>, <span class="val">Bone</span>, <span class="val">Lava</span>, <span class="val">Soul Sand</span>, <span class="val">Quartz</span>. Some require dark light levels (spawnType 0).</p>
+  </div>
+  <div class="tip">
+    <h4>End Spawner</h4>
+    <p><span class="val">Enderman Chicken</span> spawns naturally in the End. Can also be bred from Diamond + Netherwart.</p>
+  </div>
+  <div class="tip">
+    <h4>Angry Boi</h4>
+    <p>Special chicken with no drops and no egg lay time. Has red color scheme. Purely cosmetic/novelty.</p>
+  </div>
+  <div class="tip">
+    <h4>Starry Chicken</h4>
+    <p>Drops <span class="val">ATM Star Shard</span>. Has no parents (base). Unique <span class="val">8000ms</span> egg timer — over 5x slower than normal chickens.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ TRAITS ═══════════════ -->
+<div class="section-title" id="traits"><span class="icon">&#x2728;</span> Traits &amp; Special Abilities</div>
+<p style="color:var(--muted); font-size:.88rem; margin-bottom:1rem;">Some chickens have special trait numbers that affect their behavior and abilities.</p>
+<div class="legend">
+  <div class="legend-item"><span class="trait-num">0</span> Normal — standard chicken behavior (most chickens)</div>
+  <div class="legend-item"><span class="trait-num">1</span> Duck — swims on water (Duck, Mallard Duck)</div>
+  <div class="legend-item"><span class="trait-num">2</span> Teleporting — randomly teleports (Enderman Chicken)</div>
+  <div class="legend-item"><span class="trait-num">3</span> Explosive — caution! (Creeper Chicken)</div>
+  <div class="legend-item"><span class="trait-num">5</span> Fire Trail — sets things on fire (Blaze Chicken)</div>
+  <div class="legend-item"><span class="trait-num">6</span> Transparent — see-through model (Glass Chicken)</div>
+  <div class="legend-item"><span class="trait-num">7</span> Floating — hovers above ground (Ghast Chicken)</div>
+  <div class="legend-item"><span class="trait-num">8</span> Skeletal — bone appearance (Bone Chicken)</div>
+  <div class="legend-item"><span class="trait-num">9</span> Radioactive — glowing effect (Uranium, Uraninite)</div>
+</div>
+
+<!-- ═══════════════ NATURAL SPAWNING ═══════════════ -->
+<div class="section-title" id="spawns"><span class="icon">&#x1F30D;</span> Natural Spawning Guide</div>
+<p style="color:var(--muted); font-size:.88rem; margin-bottom:1rem;">These chickens can be found in the wild. All others must be bred.</p>
+<div class="spawn-list">
+  <div class="spawn-entry">Flint Chicken <span class="biome-tag">Overworld</span></div>
+  <div class="spawn-entry">Sand Chicken <span class="biome-tag">Overworld</span></div>
+  <div class="spawn-entry">Log Chicken <span class="biome-tag">Overworld</span></div>
+  <div class="spawn-entry">Cacti Chicken <span class="biome-tag">Overworld</span></div>
+  <div class="spawn-entry">Duck <span class="biome-tag">Overworld</span></div>
+  <div class="spawn-entry">Mallard Duck <span class="biome-tag">Overworld</span></div>
+  <div class="spawn-entry">Water Chicken <span class="biome-tag">Overworld</span></div>
+  <div class="spawn-entry">Chicken (vanilla) <span class="biome-tag">Overworld</span></div>
+  <div class="spawn-entry">Bone Chicken <span class="biome-tag" style="color:var(--accent)">Nether (dark)</span></div>
+  <div class="spawn-entry">Lava Chicken <span class="biome-tag" style="color:var(--accent)">Nether</span></div>
+  <div class="spawn-entry">Blaze Chicken <span class="biome-tag" style="color:var(--accent)">Nether</span></div>
+  <div class="spawn-entry">Soul Sand Chicken <span class="biome-tag" style="color:var(--accent)">Nether</span></div>
+  <div class="spawn-entry">Enderman Chicken <span class="biome-tag" style="color:#a78bfa">End</span></div>
+  <div class="spawn-entry">Dust Chicken <span class="biome-tag">Overworld</span></div>
+</div>
+
+<!-- ═══════════════ CONFIG TIPS ═══════════════ -->
+<div class="section-title" id="config"><span class="icon">&#x2699;</span> Configuration &amp; Automation Tips</div>
+<div class="tips">
+  <div class="tip">
+    <h4>Cross-Breeding</h4>
+    <p>Cross-breeding is <span class="val">enabled</span>. Different chicken types can breed to produce new types based on the parent combination.</p>
+  </div>
+  <div class="tip">
+    <h4>Vanilla Conversion</h4>
+    <p>Right-click vanilla chickens with certain items to <span class="val">convert</span> them into resource chickens. <span class="val">80%</span> chance when breeding with vanilla.</p>
+  </div>
+  <div class="tip">
+    <h4>Automation</h4>
+    <p>Fakeplayer breeding: <span class="val">enabled</span>. Fakeplayer loot drops: <span class="val">enabled</span>. In-world drops: <span class="val">disabled</span> (must collect eggs or kill).</p>
+  </div>
+  <div class="tip">
+    <h4>Death Drops</h4>
+    <p><span class="val">80%</span> chance to drop their resource on death. Shearing for feathers is <span class="val">enabled</span>.</p>
+  </div>
+  <div class="tip">
+    <h4>Egg Lay Times</h4>
+    <p>Standard: <span class="val">1,500ms</span>. Starry (ATM Star Shard): <span class="val">8,000ms</span>. Disabled Draconium types would be <span class="val">6,000ms</span>.</p>
+  </div>
+  <div class="tip">
+    <h4>Disabled Chickens</h4>
+    <p>6 chickens are disabled: <span class="val">Gravestone</span>, <span class="val">Aluminium</span> (duplicate), <span class="val">Draconium</span>, <span class="val">Awakened Draconium</span>, <span class="val">Quartz Enriched Iron</span>, <span class="val">Yellorium</span>.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ FULL REFERENCE TABLE ═══════════════ -->
+<div class="section-title" id="full-ref"><span class="icon">&#x1F4CB;</span> Full Reference Table (All 81 Enabled Chickens)</div>
+<div style="overflow-x:auto; border-radius:14px; border:1px solid #ffffff10;">
+<table class="ref-table">
+  <thead>
+    <tr>
+      <th>Chicken</th>
+      <th>Drops</th>
+      <th>Parent A</th>
+      <th>Parent B</th>
+      <th>Tier</th>
+      <th>Spawns</th>
+      <th>Trait</th>
+      <th>Egg Timer</th>
+    </tr>
+  </thead>
+  <tbody>
+    <!-- TIER 0 - BASE -->
+    <tr><td><strong>Flint</strong></td><td>minecraft:flint</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Sand</strong></td><td>minecraft:sand</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Log</strong></td><td>minecraft:oak_log</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Cacti</strong></td><td>minecraft:cactus</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Duck</strong></td><td>duck_egg</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>1 (Duck)</td><td>1500ms</td></tr>
+    <tr><td><strong>Mallard Duck</strong></td><td>duck_egg</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>1 (Duck)</td><td>1500ms</td></tr>
+    <tr><td><strong>Lava</strong></td><td>lava_egg</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Water</strong></td><td>water_egg</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Bone</strong></td><td>minecraft:bone_meal</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>Yes</td><td>8 (Skeletal)</td><td>1500ms</td></tr>
+    <tr><td><strong>Quartz</strong></td><td>minecraft:quartz</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>White Dye</strong></td><td>minecraft:white_dye</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Yellow Dye</strong></td><td>minecraft:yellow_dye</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Green Dye</strong></td><td>minecraft:green_dye</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Red Dye</strong></td><td>minecraft:red_dye</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Blue Dye</strong></td><td>minecraft:blue_dye</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Brown Dye</strong></td><td>minecraft:brown_dye</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Black Dye</strong></td><td>minecraft:black_dye</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Elementium</strong></td><td>botania:elementium_ingot</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Inferium</strong></td><td>mysticalagriculture:inferium_essence</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Lead</strong></td><td>forge:ingots/lead</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Manasteel</strong></td><td>botania:manasteel_ingot</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Starry</strong></td><td>allthetweaks:atm_star_shard</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>8000ms</td></tr>
+    <!-- TIER 1 -->
+    <tr><td><strong>Coal</strong></td><td>minecraft:coal</td><td>Flint</td><td>Log</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>Yes*</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Redstone</strong></td><td>minecraft:redstone</td><td>Red Dye</td><td>Sand</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Iron</strong></td><td>minecraft:iron_ingot</td><td>Flint</td><td>White Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Creeper</strong></td><td>minecraft:gunpowder</td><td>Sand</td><td>Flint</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>3 (Explode)</td><td>1500ms</td></tr>
+    <tr><td><strong>Dirt</strong></td><td>minecraft:dirt</td><td>Sand</td><td>Brown Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>String</strong></td><td>minecraft:string</td><td>Black Dye</td><td>Log</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Soul Sand</strong></td><td>minecraft:soul_sand</td><td>Black Dye</td><td>Sand</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>Yes*</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Prismarine Shard</strong></td><td>minecraft:prismarine_shard</td><td>Blue Dye</td><td>Water</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Glowstone</strong></td><td>minecraft:glowstone</td><td>Quartz</td><td>Yellow Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Obsidian</strong></td><td>minecraft:obsidian</td><td>Lava</td><td>Water</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Chicken</strong></td><td>minecraft:egg</td><td>Cacti</td><td>Cacti</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>Yes*</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Orange Dye</strong></td><td>minecraft:orange_dye</td><td>Red Dye</td><td>Yellow Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Pink Dye</strong></td><td>minecraft:pink_dye</td><td>White Dye</td><td>Red Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Purple Dye</strong></td><td>minecraft:purple_dye</td><td>Blue Dye</td><td>Red Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Gray Dye</strong></td><td>minecraft:gray_dye</td><td>White Dye</td><td>Black Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Lime Dye</strong></td><td>minecraft:lime_dye</td><td>White Dye</td><td>Green Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Light Blue Dye</strong></td><td>minecraft:light_blue_dye</td><td>White Dye</td><td>Blue Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Cyan Dye</strong></td><td>minecraft:cyan_dye</td><td>Blue Dye</td><td>Green Dye</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Terrasteel</strong></td><td>botania:terrasteel_ingot</td><td>Elementium</td><td>Manasteel</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Dust</strong></td><td>exnihilosequentia:dust</td><td>Sand</td><td>Flint</td><td><span class="tier-badge" style="background:var(--tier1); font-size:.7rem;">T1</span></td><td>Yes*</td><td>—</td><td>1500ms</td></tr>
+    <!-- TIER 2 -->
+    <tr><td><strong>Gold</strong></td><td>minecraft:gold_ingot</td><td>Iron</td><td>Yellow Dye</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Glass</strong></td><td>minecraft:glass</td><td>Quartz</td><td>Redstone</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>6 (Transparent)</td><td>1500ms</td></tr>
+    <tr><td><strong>Lapis</strong></td><td>minecraft:lapis_lazuli</td><td>Water</td><td>Coal</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Snowball</strong></td><td>minecraft:snowball</td><td>Orange Dye</td><td>Water</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Copper</strong></td><td>forge:ingots/copper</td><td>Sand</td><td>Orange Dye</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Leather</strong></td><td>minecraft:leather</td><td>Brown Dye</td><td>String</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Netherwart</strong></td><td>minecraft:nether_wart</td><td>Brown Dye</td><td>Glowstone</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>AE Certus Quartz</strong></td><td>ae2:certus_quartz_crystal</td><td>Iron</td><td>Soul Sand</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Nickel</strong></td><td>forge:ingots/nickel</td><td>Iron</td><td>Dust</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Rubber</strong></td><td>ic2:sticky_resin</td><td>Dust</td><td>Log</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Light Gray Dye</strong></td><td>minecraft:light_gray_dye</td><td>Gray Dye</td><td>White Dye</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Magenta Dye</strong></td><td>minecraft:magenta_dye</td><td>Purple Dye</td><td>Pink Dye</td><td><span class="tier-badge" style="background:var(--tier2); font-size:.7rem;">T2</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <!-- TIER 3 -->
+    <tr><td><strong>Diamond</strong></td><td>minecraft:diamond</td><td>Gold</td><td>Glass</td><td><span class="tier-badge" style="background:var(--tier3); font-size:.7rem;">T3</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Blaze</strong></td><td>minecraft:blaze_rod</td><td>Gold</td><td>Lava</td><td><span class="tier-badge" style="background:var(--tier3); font-size:.7rem;">T3</span></td><td>Yes*</td><td>5 (Fire)</td><td>1500ms</td></tr>
+    <tr><td><strong>Clay</strong></td><td>minecraft:clay_ball</td><td>Snowball</td><td>Sand</td><td><span class="tier-badge" style="background:var(--tier3); font-size:.7rem;">T3</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Uranium</strong></td><td>forge:ingots/uranium</td><td>Gold</td><td>Lime Dye</td><td><span class="tier-badge" style="background:var(--tier3); font-size:.7rem;">T3</span></td><td>No</td><td>9 (Radioactive)</td><td>1500ms</td></tr>
+    <tr><td><strong>Aluminum</strong></td><td>forge:ingots/aluminum</td><td>Copper</td><td>White Dye</td><td><span class="tier-badge" style="background:var(--tier3); font-size:.7rem;">T3</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Tin</strong></td><td>forge:ingots/tin</td><td>Copper</td><td>Dust</td><td><span class="tier-badge" style="background:var(--tier3); font-size:.7rem;">T3</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Silicon</strong></td><td>ae2:silicon</td><td>Dust</td><td>AE Certus</td><td><span class="tier-badge" style="background:var(--tier3); font-size:.7rem;">T3</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <!-- TIER 4 -->
+    <tr><td><strong>Emerald</strong></td><td>minecraft:emerald</td><td>Green Dye</td><td>Diamond</td><td><span class="tier-badge" style="background:var(--tier4); font-size:.7rem;">T4</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Ghast</strong></td><td>minecraft:ghast_tear</td><td>White Dye</td><td>Blaze</td><td><span class="tier-badge" style="background:var(--tier4); font-size:.7rem;">T4</span></td><td>No</td><td>7 (Float)</td><td>1500ms</td></tr>
+    <tr><td><strong>Enderman</strong></td><td>minecraft:ender_pearl</td><td>Diamond</td><td>Netherwart</td><td><span class="tier-badge" style="background:var(--tier4); font-size:.7rem;">T4</span></td><td>Yes*</td><td>2 (Teleport)</td><td>1500ms</td></tr>
+    <tr><td><strong>Slime</strong></td><td>minecraft:slime_ball</td><td>Green Dye</td><td>Clay</td><td><span class="tier-badge" style="background:var(--tier4); font-size:.7rem;">T4</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>AE Charged Certus</strong></td><td>ae2:charged_certus_quartz_crystal</td><td>AE Certus</td><td>Blaze</td><td><span class="tier-badge" style="background:var(--tier4); font-size:.7rem;">T4</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Silver</strong></td><td>forge:ingots/silver</td><td>Tin</td><td>Nickel</td><td><span class="tier-badge" style="background:var(--tier4); font-size:.7rem;">T4</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Osmium</strong></td><td>alltheores:osmium_ingot</td><td>Iron</td><td>Aluminum</td><td><span class="tier-badge" style="background:var(--tier4); font-size:.7rem;">T4</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Zinc</strong></td><td>forge:ingots/zinc</td><td>Aluminum</td><td>Coal</td><td><span class="tier-badge" style="background:var(--tier4); font-size:.7rem;">T4</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <!-- TIER 5 -->
+    <tr><td><strong>Netherite (Ancient)</strong></td><td>minecraft:netherite_scrap</td><td>Diamond</td><td>Emerald</td><td><span class="tier-badge" style="background:var(--tier5); color:#fff; font-size:.7rem;">T5</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Prismarine Crystal</strong></td><td>minecraft:prismarine_crystals</td><td>Emerald</td><td>Water</td><td><span class="tier-badge" style="background:var(--tier5); color:#fff; font-size:.7rem;">T5</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Magma</strong></td><td>minecraft:magma_cream</td><td>Slime</td><td>Blaze</td><td><span class="tier-badge" style="background:var(--tier5); color:#fff; font-size:.7rem;">T5</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Honey</strong></td><td>minecraft:honeycomb</td><td>Slime</td><td>Orange Dye</td><td><span class="tier-badge" style="background:var(--tier5); color:#fff; font-size:.7rem;">T5</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>XP</strong></td><td>resourcechickens:xp_item</td><td>Yellow Dye</td><td>Slime</td><td><span class="tier-badge" style="background:var(--tier5); color:#fff; font-size:.7rem;">T5</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Signalum</strong></td><td>forge:ingots/signalum</td><td>Tin</td><td>Silver</td><td><span class="tier-badge" style="background:var(--tier5); color:#fff; font-size:.7rem;">T5</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Uraninite</strong></td><td>powah:uraninite_raw</td><td>Silver</td><td>Uranium</td><td><span class="tier-badge" style="background:var(--tier5); color:#fff; font-size:.7rem;">T5</span></td><td>No</td><td>9 (Radioactive)</td><td>1500ms</td></tr>
+    <!-- TIER 6 -->
+    <tr><td><strong>Enderium</strong></td><td>forge:ingots/enderium</td><td>Signalum</td><td>Lead</td><td><span class="tier-badge" style="background:var(--tier6); color:#fff; font-size:.7rem;">T6</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <!-- TIER 7 -->
+    <tr><td><strong>Allthemodium</strong></td><td>allthemodium:allthemodium_ingot</td><td>Enderium</td><td>AE Charged Certus</td><td><span class="tier-badge" style="background:var(--tier7); color:#fff; font-size:.7rem;">T7</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <!-- TIER 8 -->
+    <tr><td><strong>Unobtainium</strong></td><td>allthemodium:unobtainium_ingot</td><td>Modium</td><td>Manasteel</td><td><span class="tier-badge" style="background:var(--tier8); color:#fff; font-size:.7rem;">T8</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <tr><td><strong>Vibranium</strong></td><td>allthemodium:vibranium_ingot</td><td>Modium</td><td>Manasteel</td><td><span class="tier-badge" style="background:var(--tier8); color:#fff; font-size:.7rem;">T8</span></td><td>No</td><td>—</td><td>1500ms</td></tr>
+    <!-- Standalone / misc -->
+    <tr><td><strong>Angry Boi</strong></td><td>(none)</td><td>—</td><td>—</td><td><span class="tier-badge" style="background:var(--tier0); font-size:.7rem;">T0</span></td><td>No</td><td>—</td><td>0ms</td></tr>
+  </tbody>
+</table>
+</div>
+<p style="color:var(--muted); font-size:.8rem; margin-bottom:2rem;">* = Also spawns naturally, but can be bred. "Yes*" means the chicken spawns in the wild AND has a breeding recipe.</p>
+
+<!-- ═══════════════ DISABLED ═══════════════ -->
+<div class="section-title"><span class="icon">&#x1F6AB;</span> Disabled Chickens (6)</div>
+<div class="tips" style="margin-bottom:2rem;">
+  <div class="tip" style="opacity:.6;">
+    <h4>Gravestone Chicken</h4>
+    <p>No drops, no egg lay time. Purely decorative — <span class="val">disabled</span>.</p>
+  </div>
+  <div class="tip" style="opacity:.6;">
+    <h4>Aluminium Chicken</h4>
+    <p>Duplicate of Aluminum Chicken (different spelling). <span class="val">Disabled</span> to avoid confusion.</p>
+  </div>
+  <div class="tip" style="opacity:.6;">
+    <h4>Draconium Chicken</h4>
+    <p>Draconic Evolution integration. <span class="val">6000ms</span> egg timer. Mod not present in pack.</p>
+  </div>
+  <div class="tip" style="opacity:.6;">
+    <h4>Awakened Draconium Chicken</h4>
+    <p>Draconic Evolution integration. <span class="val">6000ms</span> egg timer. Mod not present in pack.</p>
+  </div>
+  <div class="tip" style="opacity:.6;">
+    <h4>Quartz Enriched Iron Chicken</h4>
+    <p>Refined Storage integration. <span class="val">Disabled</span> in this pack configuration.</p>
+  </div>
+  <div class="tip" style="opacity:.6;">
+    <h4>Yellorium Chicken</h4>
+    <p>Drops uranium ingot (same as Uranium Chicken). <span class="val">Disabled</span> to avoid duplicate.</p>
+  </div>
+</div>
+
+<!-- ═══════════════ MOD INTEGRATIONS ═══════════════ -->
+<div class="section-title"><span class="icon">&#x1F9E9;</span> Mod Integrations</div>
+<div class="stats-bar" style="margin-bottom:2rem;">
+  <div class="stat" style="border-left:3px solid #22d3ee;"><div class="num" style="font-size:1.5rem;">AE2</div><div class="label">Certus, Charged Certus, Silicon</div></div>
+  <div class="stat" style="border-left:3px solid #f472b6;"><div class="num" style="font-size:1.5rem;">Botania</div><div class="label">Manasteel, Elementium, Terrasteel</div></div>
+  <div class="stat" style="border-left:3px solid #fb923c;"><div class="num" style="font-size:1.5rem;">Thermal</div><div class="label">Tin, Silver, Signalum, Enderium, Lead, Nickel</div></div>
+  <div class="stat" style="border-left:3px solid #ffd700;"><div class="num" style="font-size:1.5rem;">ATM</div><div class="label">Allthemodium, Unobtainium, Vibranium, Starry</div></div>
+  <div class="stat" style="border-left:3px solid #4ade80;"><div class="num" style="font-size:1.5rem;">Mekanism</div><div class="label">Osmium</div></div>
+  <div class="stat" style="border-left:3px solid #a78bfa;"><div class="num" style="font-size:1.5rem;">Powah</div><div class="label">Uraninite</div></div>
+  <div class="stat" style="border-left:3px solid #60a5fa;"><div class="num" style="font-size:1.5rem;">Mystical Ag</div><div class="label">Inferium</div></div>
+</div>
+
+<footer>
+  Resource Chickens Infographic for ATM: Volcano Block &bull; Generated from mod config data &bull; 81 enabled chickens across 9 tiers
+</footer>
+
+</div>
+</body>
+</html>
